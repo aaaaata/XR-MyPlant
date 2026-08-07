@@ -139,6 +139,7 @@ fun HelloAndroidXRApp() {
     } else {
         // --- 非XR设备（如手机、平板）：使用2D双栏布局 ---
         NonSpatialTwoPaneLayout(
+            /*
             // 辅助面板（右侧或下方）
             secondaryPane = {
                 BlockOfContentOne(
@@ -157,6 +158,8 @@ fun HelloAndroidXRApp() {
                     onMaterialPropertiesChange = viewModel::updateMaterialProperties
                 )
             },
+
+             */
             // 主面板（左侧或上方）
             primaryPane = {
                 PrimaryContent(
@@ -250,7 +253,7 @@ private fun SpatialLayout(
 @Composable
 private fun NonSpatialTwoPaneLayout(
     primaryPane: @Composable () -> Unit,
-    secondaryPane: @Composable () -> Unit,
+    //secondaryPane: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     windowSizeClass: WindowSizeClass = currentWindowAdaptiveInfo(supportLargeAndXLargeWidth = true).windowSizeClass
 ) {
@@ -275,10 +278,11 @@ private fun NonSpatialTwoPaneLayout(
         Spacer(Modifier.height(16.dp))
         // 根据屏幕宽度决定是左右并排还是上下排列
         if (windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.HEIGHT_DP_EXPANDED_LOWER_BOUND)) {
-            TopAndBottomPaneLayout(primaryPane, secondaryPane)
+            TopAndBottomPaneLayout(primaryPane)
         } else {
-            SideBySidePaneLayout(primaryPane, secondaryPane)
+            SideBySidePaneLayout(primaryPane)
         }
+
     }
 }
 
@@ -289,14 +293,19 @@ private fun NonSpatialTwoPaneLayout(
 @Composable
 private fun SideBySidePaneLayout(
     primaryPane: @Composable () -> Unit,
-    secondaryPane: @Composable () -> Unit,
+    //secondaryPane: @Composable () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Row(modifier) {
+        /*
         Surface(Modifier.width(400.dp).clip(RoundedCornerShape(16.dp))) {
             Column { secondaryPane() }
         }
+
+
         Spacer(Modifier.width(16.dp))
+
+         */
         Surface(modifier.clip(RoundedCornerShape(16.dp))) {
             primaryPane()
         }
@@ -306,15 +315,18 @@ private fun SideBySidePaneLayout(
 @Composable
 private fun TopAndBottomPaneLayout(
     primaryPane: @Composable () -> Unit,
-    secondaryPane: @Composable () -> Unit,
+    //secondaryPane: @Composable () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(modifier.verticalScroll(rememberScrollState())) {
         Surface(Modifier.requiredHeight(500.dp)) { primaryPane() }
+        /*
         Spacer(Modifier.height(16.dp))
         Surface(Modifier.requiredHeight(500.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp))) {
             Column { secondaryPane() }
         }
+
+         */
     }
 }
 

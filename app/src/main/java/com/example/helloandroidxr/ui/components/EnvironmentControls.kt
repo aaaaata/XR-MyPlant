@@ -48,58 +48,39 @@ import com.example.helloandroidxr.environment.EnvironmentController
 import com.example.helloandroidxr.ui.theme.HelloAndroidXRTheme
 
 /**
- * 环境控制按钮组
- *
- * 作用：让用户切换 XR 空间的环境模式
- * - 在 XR 模式下：显示"虚拟环境"、"透视模式"、"回到主页空间"三个按钮
- * - 在非 XR 模式下：显示"进入全空间模式"按钮（用于普通设备模拟 XR 体验）
- *
- * 这是连接用户操作和 EnvironmentController 的 UI 层
+ * Controls for changing the user's Environment, and toggling between Home Space and Full Space
  */
 @Composable
 fun EnvironmentControls(modifier: Modifier = Modifier) {
-    // 获取当前的 Activity 和 XR 会话
+    // If we aren't able to access the session, these buttons wouldn't work and shouldn't be shown
     val activity = LocalActivity.current
     val session = LocalSession.current
-
-    // 只有会话存在且 Activity 是 ComponentActivity 时才显示控件
     if (session != null && activity is ComponentActivity) {
-        // 判断是否启用了空间 UI（即是否为 XR 设备）
         val uiIsSpatialized = LocalSpatialCapabilities.current.isSpatialUiEnabled
-        // 创建环境控制器（负责实际的环境切换逻辑）
         val environmentController = remember(activity) {
             EnvironmentController(session, activity.lifecycleScope)
         }
-
-        // 预加载环境模型（提前加载到内存，避免切换时卡顿）
+        //load the model early so it's in memory for when we need it
         val environmentModelName = "environments/green_hills_ktx2_mipmap.glb"
         environmentController.loadModelAsset(environmentModelName)
 
-        // 圆形的按钮容器
         Surface(modifier.clip(CircleShape)) {
             Row(Modifier.width(IntrinsicSize.Min)) {
                 if (uiIsSpatialized) {
-                    // ----- XR 模式下的三个按钮 -----
-                    // 按钮1：切换到虚拟环境（绿山场景）
                     SetVirtualEnvironmentButton {
                         environmentController.requestCustomEnvironment(
                             environmentModelName
                         )
                     }
-                    // 按钮2：切换到透视模式（看到现实世界）
                     SetPassthroughButton { environmentController.requestPassthrough() }
-                    // 分隔线
                     VerticalDivider(
                         modifier = Modifier
                             .height(32.dp)
                             .align(Alignment.CenterVertically),
                         color = MaterialTheme.colorScheme.onSurface
                     )
-                    // 按钮3：回到主页空间（退出 Full Space）
                     RequestHomeSpaceButton { environmentController.requestHomeSpaceMode() }
                 } else {
-                    // ----- 非 XR 模式下的按钮 -----
-                    // 请求进入 Full Space 模式（在普通设备上模拟）
                     RequestFullSpaceButton { environmentController.requestFullSpaceMode() }
                 }
             }
@@ -107,9 +88,6 @@ fun EnvironmentControls(modifier: Modifier = Modifier) {
     }
 }
 
-/**
- * 设置虚拟环境按钮（图标：环境）
- */
 @Composable
 private fun SetVirtualEnvironmentButton(
     modifier: Modifier = Modifier, onclick: () -> Unit
@@ -128,9 +106,6 @@ private fun SetVirtualEnvironmentButton(
     }
 }
 
-/**
- * 设置透视模式按钮（图标：透视）
- */
 @Composable
 private fun SetPassthroughButton(
     modifier: Modifier = Modifier, onclick: () -> Unit
@@ -149,9 +124,6 @@ private fun SetPassthroughButton(
     }
 }
 
-/**
- * 回到主页空间按钮（图标：Home）
- */
 @Composable
 private fun RequestHomeSpaceButton(onclick: () -> Unit) {
     IconButton(
@@ -168,9 +140,6 @@ private fun RequestHomeSpaceButton(onclick: () -> Unit) {
     }
 }
 
-/**
- * 进入全空间模式按钮（图标：Full Space）
- */
 @Composable
 private fun RequestFullSpaceButton(onclick: () -> Unit) {
     IconButton(
@@ -183,7 +152,6 @@ private fun RequestFullSpaceButton(onclick: () -> Unit) {
     }
 }
 
-// ---- 以下为预览函数 ----
 @Preview
 @Composable
 private fun PreviewSetVirtualEnvironmentButton() {
