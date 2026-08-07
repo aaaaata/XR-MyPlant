@@ -3,29 +3,29 @@
 本项目基于 Android 官方 [Hello Android XR](https://github.com/android/xr-samples) 示例修改，实现了一个在 XR 空间中展示和交互的盆栽 Demo。
 
 ## 演示
-###启动软件：默认Home space界面
+### 启动软件：默认Home space界面
 <p align="center">
   <img src="readme/home.png" alt="默认2D panel界面" width="80%">
 </p>
-###点击右上角按钮进入Full space
+### 点击右上角按钮进入Full space
 <p align="center">
   <img src="readme/home_op.png" alt="点击右上角进入full space" width="40%">
   <img src="readme/full.png" alt="Full space" width="40%">
 </p>
-###点击“Show bugdroid”按钮展示盆栽模型
+### 点击“Show bugdroid”按钮展示盆栽模型
 <p align="center">
   <img src="readme/full_op.png" alt="点击“Show bugdroid”展示模型" width="40%">
   <img src="readme/model.png" alt="盆栽模型出现" width="40%">
 </p>
-###捏住四角调整卡片尺寸
+### 捏住四角调整卡片尺寸
 <p align="center">
   <img src="readme/modify_cd_size.gif" alt="调整卡片尺寸" width="80%">
 </p>
-###拖拽边缘调整卡片位置
+### 拖拽边缘调整卡片位置
 <p align="center">
   <img src="readme/modify_cd_location.png" alt="拖拽卡片" width="80%">
 </p>
-###拖拽模型底面调整模型位置
+### 拖拽模型底面调整模型位置
 <p align="center">
   <img src="readme/modify_md_location.png" alt="拖拽模型" width="80%">
 </p>
