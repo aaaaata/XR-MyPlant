@@ -7,27 +7,32 @@
 <p align="center">
   <img src="readme/home.png" alt="默认2D panel界面" width="80%">
 </p>
+
 ### 点击右上角按钮进入Full space
 <p align="center">
   <img src="readme/home_op.png" alt="点击右上角进入full space" width="40%">
   <img src="readme/full.png" alt="Full space" width="40%">
 </p>
+
 ### 点击“Show bugdroid”按钮展示盆栽模型
 <p align="center">
   <img src="readme/full_op.png" alt="点击“Show bugdroid”展示模型" width="40%">
   <img src="readme/model.png" alt="盆栽模型出现" width="40%">
 </p>
+
 ### 捏住四角调整卡片尺寸
 <p align="center">
   <img src="readme/modify_cd_size.gif" alt="调整卡片尺寸" width="80%">
 </p>
+
 ### 拖拽边缘调整卡片位置
 <p align="center">
-  <img src="readme/modify_cd_location.png" alt="拖拽卡片" width="80%">
+  <img src="readme/modify_cd_location.gif" alt="拖拽卡片" width="80%">
 </p>
+
 ### 拖拽模型底面调整模型位置
 <p align="center">
-  <img src="readme/modify_md_location.png" alt="拖拽模型" width="80%">
+  <img src="readme/modify_md_location.gif" alt="拖拽模型" width="80%">
 </p>
 > 演示了进入 Full Space、显示盆栽模型、移动卡片、调整卡片尺寸以及单独移动模型等操作。
 
